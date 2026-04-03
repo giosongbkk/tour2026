@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✈️ 오사카 여행 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+    background: #fff;
+    color: #37352f;
+    line-height: 1.6;
+    padding: 40px 60px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .emoji-title { font-size: 48px; margin-bottom: 12px; }
+  h1 { font-size: 36px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; }
+  .page-meta { font-size: 14px; color: #888; margin-bottom: 32px; }
+  .divider { border: none; border-top: 1px solid #e8e8e8; margin: 28px 0; }
+
+  .prop-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+  .prop-table td { padding: 6px 10px; font-size: 14px; vertical-align: top; }
+  .prop-table td:first-child { color: #888; width: 120px; font-weight: 500; white-space: nowrap; }
+  .prop-table td:last-child { color: #37352f; }
+  .prop-table tr { border-bottom: 1px solid #f0f0f0; }
+  .prop-table tr:last-child { border-bottom: none; }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge-flight  { background: #dbeafe; color: #1d4ed8; }
+  .badge-golf    { background: #dcfce7; color: #166534; }
+  .badge-car     { background: #fef3c7; color: #92400e; }
+  .badge-hotel   { background: #ede9fe; color: #5b21b6; }
+  .badge-dinner  { background: #fce7f3; color: #9d174d; }
+  .badge-free    { background: #ecfdf5; color: #065f46; }
+  .badge-checkout{ background: #f3f4f6; color: #374151; }
+
+  h2 { font-size: 20px; font-weight: 700; color: #1a1a1a; margin: 28px 0 16px; display: flex; align-items: center; gap: 8px; }
+
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+  .stat-card { background: #f9f9f8; border: 1px solid #e8e8e8; border-radius: 8px; padding: 14px 16px; }
+  .stat-label { font-size: 11px; color: #888; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+  .stat-value { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 2px; }
+  .stat-sub { font-size: 11px; color: #aaa; }
+
+  .timeline { display: flex; flex-direction: column; }
+  .day-block { display: grid; grid-template-columns: 80px 1fr; }
+  .day-label-col { padding-top: 14px; text-align: right; padding-right: 20px; position: relative; }
+  .day-label { font-size: 13px; font-weight: 700; color: #555; }
+  .day-date { font-size: 11px; color: #aaa; }
+  .day-line { position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: #e8e8e8; }
+  .day-dot { position: absolute; right: -5px; top: 17px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid #bbb; }
+  .day-content { padding: 8px 0 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+
+  .event-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 8px; padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px; }
+  .event-card:hover { border-color: #bbb; }
+  .event-card.dinner-card { background: #fffbfd; border-color: #f9a8d4; }
+  .event-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .event-body { flex: 1; }
+  .event-title { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
+  .event-detail { font-size: 13px; color: #555; }
+  .event-time { font-size: 12px; color: #aaa; margin-top: 3px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { font-size: 11px; background: #f4f4f4; border-radius: 4px; padding: 2px 8px; color: #555; }
+
+  .booking-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .booking-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 16px 18px; }
+  .booking-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .booking-icon { font-size: 20px; }
+  .booking-title { font-size: 15px; font-weight: 700; color: #1a1a1a; }
+  .confirmed-badge { margin-left: auto; font-size: 11px; font-weight: 600; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 999px; }
+  .booking-rows { border-top: 1px solid #f0f0f0; padding-top: 8px; }
+  .booking-row { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-bottom: 1px solid #f7f7f7; }
+  .booking-row:last-child { border-bottom: none; }
+  .bkey { font-size: 12px; color: #999; white-space: nowrap; }
+  .bval { font-size: 12px; color: #1a1a1a; font-weight: 500; text-align: right; margin-left: 8px; }
+
+  .warn-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 14px 16px; margin-top: 28px; font-size: 13px; color: #92400e; }
+  .warn-box strong { font-weight: 700; }
+  .warn-box ul { margin: 6px 0 0 18px; }
+  .warn-box li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="emoji-title">✈️</div>
+<h1>오사카 여행 2026</h1>
+<div class="page-meta">2026년 4월 13일 (월) — 4월 16일 (목) &nbsp;·&nbsp; 3박 4일 &nbsp;·&nbsp; SEUNGHOON SONG</div>
+
+<table class="prop-table">
+  <tr><td>📅 날짜</td><td>2026.04.13 (월) ~ 2026.04.16 (목)</td></tr>
+  <tr><td>🧑 여행자</td><td>SEUNGHOON SONG</td></tr>
+  <tr><td>✈️ 항공사</td><td>아시아나항공 (OZ)</td></tr>
+  <tr><td>🏨 숙소</td><td>the b kobe &nbsp;·&nbsp; 2-11-5 Shimoyamatedori, Chuo-ku, Kobe, Hyogo 650-0011, Japan</td></tr>
+  <tr><td>🚗 렌터카</td><td>센와 렌터카 · 다이하쓰 Tanto (준중형) · 4인승</td></tr>
+  <tr><td>⛳ 골프</td><td>3라운드 (4/14, 4/15, 4/16)</td></tr>
+</table>
+
+<hr class="divider">
+
+<h2>📊 여행 요약</h2>
+<div class="summary-grid">
+  <div class="stat-card">
+    <div class="stat-label">여행 기간</div>
+    <div class="stat-value">3박 4일</div>
+    <div class="stat-sub">Apr 13 – 16</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">항공편</div>
+    <div class="stat-value">OZ1165 / OZ1155</div>
+    <div class="stat-sub">아시아나 이코노미</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">숙박 비용</div>
+    <div class="stat-value">US$473.25</div>
+    <div class="stat-sub">the b kobe · 3박</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">렌터카 비용</div>
+    <div class="stat-value">US$150.25</div>
+    <div class="stat-sub">센와 렌터카 · Tanto</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<h2>🗓️ 일정 타임라인</h2>
+<div class="timeline">
+
+  <!-- 4/13 -->
+  <div class="day-block">
+    <div class="day-label-col">
+      <div class="day-label">4/13</div>
+      <div class="day-date">월요일</div>
+      <div class="day-line"></div>
+      <div class="day-dot"></div>
+    </div>
+    <div class="day-content">
+      <div class="event-card">
+        <div class="event-icon">🛫</div>
+        <div class="event-body">
+          <div class="event-title">서울/김포 → 오사카/간사이 <span class="badge badge-flight">항공</span></div>
+          <div class="event-detail">OZ1165 · 이코노미(V)</div>
+          <div class="event-time">17:40 → 19:20</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">🚗</div>
+        <div class="event-body">
+          <div class="event-title">렌터카 픽업 <span class="badge badge-car">렌터카</span></div>
+          <div class="event-detail">센와 렌터카 · 다이하쓰 Tanto · 간사이 국제공항</div>
+          <div class="event-time">21:00 (현지) · 1 Senshukukokita, Izumisano, Osaka 549-0001</div>
+          <div class="chips">
+            <span class="chip">예약번호 PYB090209</span>
+            <span class="chip">Tel. 070-3643-6888</span>
+            <span class="chip">터미널 1 · 4층 A 출구</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">🏨</div>
+        <div class="event-body">
+          <div class="event-title">호텔 체크인 <span class="badge badge-hotel">숙박</span></div>
+          <div class="event-detail">the b kobe · 런 오브 하우스 (1인용) · 마사지룸, 수하물 보관, 바</div>
+          <div class="event-time">2-11-5 Shimoyamatedori, Chuo-ku, Kobe, Hyogo 650-0011 · Tel. 81-78-333-4880</div>
+          <div class="chips">
+            <span class="chip">예약번호 1400824896153964</span>
+            <span class="chip">체크아웃 11:00 AM</span>
+            <span class="chip">JR 산노미야역 도보 3분</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card dinner-card">
+        <div class="event-icon">🍽️</div>
+        <div class="event-body">
+          <div class="event-title">저녁 식사 후 자유 시간 <span class="badge badge-dinner">저녁</span> <span class="badge badge-free">자유</span></div>
+          <div class="event-detail">도착 후 고베 현지 저녁 식사 및 자유 일정</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4/14 -->
+  <div class="day-block">
+    <div class="day-label-col">
+      <div class="day-label">4/14</div>
+      <div class="day-date">화요일</div>
+      <div class="day-line"></div>
+      <div class="day-dot"></div>
+    </div>
+    <div class="day-content">
+      <div class="event-card">
+        <div class="event-icon">⛳</div>
+        <div class="event-body">
+          <div class="event-title">미키 유카 앤 컨트리 클럽 <span class="badge badge-golf">골프</span></div>
+          <div class="event-detail">중간 코스 · 1쌍 3인 · 동반자 등록 완료</div>
+          <div class="event-time">시작 10:23</div>
+          <div class="chips">
+            <span class="chip">수수료 6,664엔 (중간 2,360엔 포함)</span>
+            <span class="chip">쿠폰 500엔</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card dinner-card">
+        <div class="event-icon">🍽️</div>
+        <div class="event-body">
+          <div class="event-title">골프 후 저녁 식사 &amp; 자유 시간 <span class="badge badge-dinner">저녁</span> <span class="badge badge-free">자유</span></div>
+          <div class="event-detail">라운드 종료 후 저녁 식사 및 자유 일정</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4/15 -->
+  <div class="day-block">
+    <div class="day-label-col">
+      <div class="day-label">4/15</div>
+      <div class="day-date">수요일</div>
+      <div class="day-line"></div>
+      <div class="day-dot"></div>
+    </div>
+    <div class="day-content">
+      <div class="event-card">
+        <div class="event-icon">⛳</div>
+        <div class="event-body">
+          <div class="event-title">웨스트 윈즈 컨트리 클럽 <span class="badge badge-golf">골프</span></div>
+          <div class="event-detail">OUT 코스 · 1쌍 3인 · 동반자 등록 완료</div>
+          <div class="event-time">시작 10:04</div>
+          <div class="chips">
+            <span class="chip">수수료 7,400엔 (중간 8,560엔 포함)</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card dinner-card">
+        <div class="event-icon">🍽️</div>
+        <div class="event-body">
+          <div class="event-title">골프 후 저녁 식사 &amp; 자유 시간 <span class="badge badge-dinner">저녁</span> <span class="badge badge-free">자유</span></div>
+          <div class="event-detail">라운드 종료 후 저녁 식사 및 자유 일정</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4/16 -->
+  <div class="day-block">
+    <div class="day-label-col">
+      <div class="day-label">4/16</div>
+      <div class="day-date">목요일</div>
+      <div class="day-line"></div>
+      <div class="day-dot" style="border-color: #22c55e;"></div>
+    </div>
+    <div class="day-content">
+      <div class="event-card">
+        <div class="event-icon">🏨</div>
+        <div class="event-body">
+          <div class="event-title">호텔 체크아웃 <span class="badge badge-checkout">체크아웃</span></div>
+          <div class="event-detail">the b kobe · 체크아웃 후 프론트에 짐 보관 가능</div>
+          <div class="event-time">~ 11:00 AM</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">⛳</div>
+        <div class="event-body">
+          <div class="event-title">오타카라즈카 골프 클럽 [GRAND PGM] <span class="badge badge-golf">골프</span></div>
+          <div class="event-detail">다카라즈카 코스 · 1쌍 3인 · 동반자 등록 완료</div>
+          <div class="event-time">시작 8:54</div>
+          <div class="chips">
+            <span class="chip">수수료 11,791엔 (중간 13,990엔 포함)</span>
+            <span class="chip">쿠폰 1,100엔</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">🚗</div>
+        <div class="event-body">
+          <div class="event-title">골프 후 → 간사이 공항 직행 &amp; 렌터카 반납 <span class="badge badge-car">렌터카</span></div>
+          <div class="event-detail">골프 종료 즉시 간사이 국제공항으로 바로 이동 · 센와 렌터카 반납</div>
+          <div class="event-time">반납 21:00 (현지) · 간사이 국제공항</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">🛬</div>
+        <div class="event-body">
+          <div class="event-title">오사카/간사이 → 서울/김포 <span class="badge badge-flight">항공</span></div>
+          <div class="event-detail">OZ1155 · 이코노미(K)</div>
+          <div class="event-time">20:30 → 22:25</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<hr class="divider">
+
+<h2>📋 예약 확인 정보</h2>
+<div class="booking-grid">
+  <div class="booking-card">
+    <div class="booking-header">
+      <span class="booking-icon">✈️</span>
+      <span class="booking-title">항공편 (아시아나)</span>
+      <span class="confirmed-badge">확정</span>
+    </div>
+    <div class="booking-rows">
+      <div class="booking-row"><span class="bkey">가는 편</span><span class="bval">OZ1165 · 4/13 17:40→19:20</span></div>
+      <div class="booking-row"><span class="bkey">오는 편</span><span class="bval">OZ1155 · 4/16 20:30→22:25</span></div>
+      <div class="booking-row"><span class="bkey">좌석 등급</span><span class="bval">이코노미 V/K</span></div>
+      <div class="booking-row"><span class="bkey">구간</span><span class="bval">김포 ↔ 간사이</span></div>
+    </div>
+  </div>
+  <div class="booking-card">
+    <div class="booking-header">
+      <span class="booking-icon">🏨</span>
+      <span class="booking-title">the b kobe</span>
+      <span class="confirmed-badge">확정</span>
+    </div>
+    <div class="booking-rows">
+      <div class="booking-row"><span class="bkey">체크인/아웃</span><span class="bval">Apr 13 – 16 (3박)</span></div>
+      <div class="booking-row"><span class="bkey">객실</span><span class="bval">런 오브 하우스 (1인용)</span></div>
+      <div class="booking-row"><span class="bkey">주소</span><span class="bval">2-11-5 Shimoyamatedori, Chuo-ku, Kobe 650-0011</span></div>
+      <div class="booking-row"><span class="bkey">예약번호</span><span class="bval">1400824896153964</span></div>
+      <div class="booking-row"><span class="bkey">금액</span><span class="bval">US$473.25</span></div>
+    </div>
+  </div>
+  <div class="booking-card">
+    <div class="booking-header">
+      <span class="booking-icon">🚗</span>
+      <span class="booking-title">센와 렌터카 (Klook)</span>
+      <span class="confirmed-badge">확정</span>
+    </div>
+    <div class="booking-rows">
+      <div class="booking-row"><span class="bkey">차량</span><span class="bval">다이하쓰 Tanto (준중형)</span></div>
+      <div class="booking-row"><span class="bkey">SIPP 코드</span><span class="bval">EDAV</span></div>
+      <div class="booking-row"><span class="bkey">픽업</span><span class="bval">4/13 21:00 · 간사이 공항</span></div>
+      <div class="booking-row"><span class="bkey">반납</span><span class="bval">4/16 21:00 · 간사이 공항</span></div>
+      <div class="booking-row"><span class="bkey">예약번호</span><span class="bval">PYB090209</span></div>
+      <div class="booking-row"><span class="bkey">금액</span><span class="bval">US$150.25</span></div>
+      <div class="booking-row"><span class="bkey">무료 취소</span><span class="bval">4/6 21:00 (현지) 까지</span></div>
+    </div>
+  </div>
+  <div class="booking-card">
+    <div class="booking-header">
+      <span class="booking-icon">⛳</span>
+      <span class="booking-title">골프 3라운드</span>
+      <span class="confirmed-badge">확정</span>
+    </div>
+    <div class="booking-rows">
+      <div class="booking-row"><span class="bkey">4/14 (화)</span><span class="bval">미키 유카 앤 CC · 중간 10:23</span></div>
+      <div class="booking-row"><span class="bkey">4/15 (수)</span><span class="bval">웨스트 윈즈 CC · OUT 10:04</span></div>
+      <div class="booking-row"><span class="bkey">4/16 (목)</span><span class="bval">오타카라즈카 GC · 다카라즈카 8:54</span></div>
+      <div class="booking-row"><span class="bkey">구성</span><span class="bval">1쌍 3인 · 동반자 등록 완료</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="warn-box">
+  ⚠️ <strong>주의 사항</strong>
+  <ul>
+    <li>렌터카 추가요금 시간대: 06:30~07:59 / 20:01~23:30 — 4/13 픽업(21:00)이 해당 구간에 포함됩니다.</li>
+    <li>렌터카 무료 취소 기한: <strong>2026년 4월 6일 21:00 (현지시간)</strong></li>
+    <li>4/16 골프 티오프(08:54)가 체크아웃(11:00)보다 이르므로, 짐은 전날 저녁 프론트에 맡기거나 당일 이른 체크아웃 요청 권장.</li>
+    <li>4/16 골프 종료 후 간사이 공항까지 직행 · 충분한 이동 시간 확보 필요 (탑승 20:30).</li>
+  </ul>
+</div>
+
+</body>
+</html>
